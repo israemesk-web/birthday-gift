@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday My Love ✦</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Luxury Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti (for celebratory sparkle bursts) -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* =========================================================
+           LUXURY IVORY, PEARL, CHAMPAGNE GOLD & BLUSH PALETTE
+           ========================================================= */
+        :root {
+            --ivory: #fffaf4;
+            --pearl: #ffffff;
+            --gold: #d4af37;
+            --gold-light: #f3dc98;
+            --gold-deep: #9e7b1c;
+            --blush: #f4d2d9;
+            --rose-soft: #e8b4bc;
+            --burgundy: #6e1423;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at 50% 10%, #ffffff 0%, #fffaf4 48%, #f8eae8 82%, #f4d2d9 100%);
+            color: #4a1c24;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-script { font-family: 'Great Vibes', cursive; }
+        .font-serif-lux { font-family: 'Cormorant Garamond', serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+
+        /* 3D Realistic Falling Flower & Petal Canvas */
+        #flower-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Subtle Ambient Light Orbs */
+        .light-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(75px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.55;
+        }
+
+        /* Champagne Gold Shimmer Typography */
+        .gold-shimmer {
+            background: linear-gradient(
+                110deg,
+                #9e7b1c 0%,
+                #d4af37 28%,
+                #f8e6a8 48%,
+                #d4af37 68%,
+                #9e7b1c 100%
+            );
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmer 4.8s linear infinite;
+        }
+        @keyframes shimmer {
+            to { background-position: 220% center; }
+        }
+
+        /* Luxury Glassmorphism Panel */
+        .glass-lux {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(255, 250, 244, 0.72));
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1.5px solid rgba(212, 175, 55, 0.55);
+            box-shadow:
+                0 24px 55px rgba(110, 20, 35, 0.08),
+                0 6px 18px rgba(212, 175, 55, 0.14),
+                inset 0 1px 1px rgba(255, 255, 255, 0.95);
+        }
+
+        /* Stepper Progress Bar */
+        .step-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            border: 1.5px solid rgba(212, 175, 55, 0.45);
+            background: rgba(255, 255, 255, 0.85);
+            color: #9e7b1c;
+            cursor: pointer;
+        }
+        .step-dot.active {
+            background: linear-gradient(135deg, #d4af37, #f3dc98, #c59b27);
+            color: #4a1c24;
+            border-color: #ffffff;
+            transform: scale(1.16);
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.55);
+        }
+        .step-dot.done {
+            background: #6e1423;
+            color: #f3dc98;
+            border-color: #d4af37;
+        }
+
+        /* Cinematic 3D Step Transitions */
+        .stage {
+            position: relative;
+            perspective: 1400px;
+            width: 100%;
+            min-height: calc(100vh - 108px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .etape {
+            display: none;
+            width: 100%;
+            max-width: 920px;
+            opacity: 0;
+            transform: translateY(28px) rotateX(6deg) scale(0.97);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .etape.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .etape.visible {
+            opacity: 1;
+            transform: translateY(0) rotateX(0deg) scale(1);
+        }
+
+        /* Botanical Rose Gentle Sway */
+        @keyframes botanicalSway {
+            0%, 100% { transform: rotate(-2.5deg) translateY(0); }
+            50% { transform: rotate(2.8deg) translateY(-4px); }
+        }
+        .sway-left { transform-origin: bottom right; animation: botanicalSway 6.2s ease-in-out infinite; }
+        .sway-right { transform-origin: bottom left; animation: botanicalSway 6.8s ease-in-out infinite reverse; }
+
+        /* 3D Envelope Styling */
+        .envelope-scene {
+            perspective: 1200px;
+        }
+        .envelope-body {
+            position: relative;
+            width: 320px;
+            height: 215px;
+            border-radius: 18px;
+            background: linear-gradient(145deg, #ffffff 0%, #fffaf4 65%, #f5e2e5 100%);
+            border: 1.5px solid #d4af37;
+            box-shadow:
+                0 28px 60px rgba(110, 20, 35, 0.14),
+                0 8px 20px rgba(212, 175, 55, 0.18);
+            transform-style: preserve-3d;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @media (min-width: 640px) {
+            .envelope-body { width: 390px; height: 255px; }
+        }
+        .envelope-body:hover {
+            transform: translateY(-6px) rotateX(4deg);
+        }
+        .env-flap {
+            transform-origin: top center;
+            transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 25;
+        }
+        .env-letter-peek {
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+        }
+        .envelope-open .env-flap {
+            transform: rotateX(180deg);
+            z-index: 5;
+        }
+        .envelope-open .env-letter-peek {
+            transform: translateY(-48px);
+        }
+        .wax-seal {
+            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+        }
+        .envelope-open .wax-seal {
+            transform: scale(1.25) rotate(-18deg);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Bunny Blinking & Floating */
+        @keyframes softFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes eyeBlink {
+            0%, 91%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+        .animate-float-soft { animation: softFloat 3.6s ease-in-out infinite; }
+        .bunny-blink { transform-origin: center; animation: eyeBlink 4.2s infinite; }
+
+        /* Realistic Candle Flame & Volumetric Smoke */
+        @keyframes flameFlicker {
+            0%, 100% { transform: scale(1, 1) rotate(-2deg); opacity: 1; }
+            35% { transform: scale(1.1, 0.94) rotate(2.5deg); opacity: 0.92; }
+            70% { transform: scale(0.95, 1.08) rotate(-1.5deg); opacity: 1; }
+        }
+        .candle-flame {
+            width: 14px;
+            height: 24px;
+            background: radial-gradient(ellipse at 50% 80%, #ffffff 0%, #fff0a8 35%, #f5b62b 72%, rgba(255, 110, 0, 0) 100%);
+            border-radius: 50% 50% 35% 35%;
+            box-shadow: 0 0 14px rgba(243, 220, 152, 0.95), 0 0 28px rgba(212, 175, 55, 0.65);
+            animation: flameFlicker 0.52s ease-in-out infinite alternate;
+            transform-origin: bottom center;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .candle-flame.out { opacity: 0; transform: scale(0.2); animation: none; }
+
+        @keyframes smokeRise {
+            0% { transform: translate(-50%, 0) scale(0.45); opacity: 0.72; }
+            50% { transform: translate(-35%, -26px) scale(1.3); opacity: 0.45; }
+            100% { transform: translate(-65%, -58px) scale(2.4); opacity: 0; }
+        }
+        .smoke-puff {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(235, 225, 225, 0.35) 60%, transparent 100%);
+            pointer-events: none;
+            filter: blur(2px);
+            animation: smokeRise 1.35s ease-out forwards;
+        }
+
+        /* 3D Flip Love Note Cards */
+        .flip-card {
+            perspective: 1200px;
+            height: 245px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.34, 1.25, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-face {
+            position: absolute;
+            inset: 0;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.75rem;
+            padding: 1.6rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 1.5px solid rgba(212, 175, 55, 0.65);
+            box-shadow: 0 16px 36px rgba(110, 20, 35, 0.09);
+        }
+        .flip-front {
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(255, 250, 244, 0.9));
+        }
+        .flip-back {
+            background: linear-gradient(155deg, #fffaf4 0%, #f4d2d9 100%);
+            transform: rotateY(180deg);
+        }
+
+        /* Luxury Gold Button */
+        .btn-gold {
+            background: linear-gradient(115deg, #c79c28 0%, #f3dc98 48%, #d4af37 100%);
+            color: #4a1c24;
+            border: 1.5px solid #ffffff;
+            box-shadow: 0 12px 28px rgba(212, 175, 55, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 16px 36px rgba(212, 175, 55, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+        }
+        .btn-gold:active {
+            transform: scale(0.97);
+        }
+
+        /* Subtle Cursor Trail Particle */
+        .cursor-petal {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            transform: translate(-50%, -50%);
+            animation: cursorFade 0.9s ease-out forwards;
+        }
+        @keyframes cursorFade {
+            0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.7) rotate(0deg); }
+            100% { opacity: 0; transform: translate(-50%, calc(-50% - 26px)) scale(1.3) rotate(55deg); }
+        }
+
+        #game-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="selection:bg-[#f3dc98] selection:text-[#6e1423]">
+
+    <!-- Ambient Soft Lighting Orbs -->
+    <div class="light-orb w-96 h-96 bg-[#f4d2d9] top-[-80px] left-[-60px]"></div>
+    <div class="light-orb w-[28rem] h-[28rem] bg-[#f3dc98] bottom-[-120px] right-[-80px] opacity-40"></div>
+
+    <!-- Real-time 3D Shaded Tumbling Flower Petals & Gold Dust Canvas -->
+    <canvas id="flower-canvas"></canvas>
+
+    <!-- Floating Stepper Bar (Etape 1 -> 5) -->
+    <header class="fixed top-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md px-4 py-2.5 rounded-full glass-lux flex items-center justify-between gap-2">
+        <div class="flex items-center justify-between w-full relative">
+            <!-- Connecting Gold Line -->
+            <div class="absolute left-4 right-4 top-1/2 -translate-y-1/2 h-[2px] bg-[#e8b4bc]/50 z-0">
+                <div id="stepper-line" class="h-full bg-gradient-to-r from-[#d4af37] to-[#6e1423] transition-all duration-500" style="width: 0%;"></div>
+            </div>
+            <button type="button" class="step-dot active relative z-10" data-step="1" title="Etape 1: The Gift">1</button>
+            <button type="button" class="step-dot relative z-10" data-step="2" title="Etape 2: Wish & Cake">2</button>
+            <button type="button" class="step-dot relative z-10" data-step="3" title="Etape 3: Love Notes">3</button>
+            <button type="button" class="step-dot relative z-10" data-step="4" title="Etape 4: Mini-Game">4</button>
+            <button type="button" class="step-dot relative z-10" data-step="5" title="Etape 5: Love Letter">5</button>
+        </div>
+    </header>
+
+    <!-- Main Step-by-Step Stage -->
+    <main class="relative z-10 pt-20 pb-10 px-4 sm:px-6 stage">
+
+        <!-- =====================================================
+             ETAPE 1: THE LUXURY 3D ENVELOPE & BOTANICAL ROSES
+             ===================================================== -->
+        <section id="etape-1" class="etape active visible text-center">
+            <p class="font-script text-3xl sm:text-4xl text-[#9e7b1c] mb-1">A luxury surprise crafted for you</p>
+            <h1 class="font-display text-3xl sm:text-5xl font-bold text-[#4a1c24] tracking-wide mb-2">
+                Happy Birthday, <span class="gold-shimmer italic">My Love</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-[#6e1423]/75 mb-10 tracking-wider uppercase font-medium">
+                Etape 1 • Tap the burgundy wax seal to begin
+            </p>
+
+            <!-- 3D Envelope Framed by Realistic Layered SVG Botanical Roses -->
+            <div class="envelope-scene relative flex items-center justify-center my-4">
+                <!-- Left Botanical 3D Rose Cluster -->
+                <svg class="sway-left hidden sm:block absolute -left-24 -bottom-10 w-44 h-44 pointer-events-none z-0 drop-shadow-[0_14px_24px_rgba(110,20,35,0.16)]" viewBox="0 0 200 200">
+                    <defs>
+                        <radialGradient id="roseGrad1" cx="45%" cy="35%" r="65%">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="45%" stop-color="#f7dce1"/>
+                            <stop offset="85%" stop-color="#e3a8b3"/>
+                            <stop offset="100%" stop-color="#b96d7c"/>
+                        </radialGradient>
+                        <linearGradient id="leafGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#a8ba9a"/>
+                            <stop offset="100%" stop-color="#5d7254"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M125 145 Q85 110 55 135 Q90 165 125 145 Z" fill="url(#leafGrad1)"/>
+                    <path d="M115 110 Q95 55 60 65 Q75 110 115 110 Z" fill="url(#leafGrad1)" opacity="0.88"/>
+                    <!-- Layered Rose Petals -->
+                    <circle cx="110" cy="110" r="46" fill="url(#roseGrad1)"/>
+                    <path d="M110 66 C145 72 152 122 114 148 C76 142 68 92 110 66 Z" fill="#f9e6ea" opacity="0.92"/>
+                    <path d="M110 78 C134 84 138 118 112 134 C86 128 84 96 110 78 Z" fill="url(#roseGrad1)"/>
+                    <path d="M110 92 C124 96 126 114 110 122 C96 116 96 98 110 92 Z" fill="#e5aab5"/>
+                    <circle cx="110" cy="108" r="8" fill="#c9808f"/>
+                    <!-- Small Gold Leaf Accent -->
+                    <path d="M148 138 Q168 122 182 142 Q160 152 148 138 Z" fill="#d4af37" opacity="0.85"/>
+                </svg>
+
+                <!-- Right Botanical 3D Peony Cluster -->
+                <svg class="sway-right hidden sm:block absolute -right-24 -top-10 w-44 h-44 pointer-events-none z-0 drop-shadow-[0_14px_24px_rgba(110,20,35,0.16)]" viewBox="0 0 200 200">
+                    <path d="M75 130 Q40 160 20 135 Q50 115 75 130 Z" fill="url(#leafGrad1)"/>
+                    <path d="M100 130 Q145 155 160 125 Q125 110 100 130 Z" fill="url(#leafGrad1)" opacity="0.9"/>
+                    <circle cx="96" cy="94" r="44" fill="#fff5f7"/>
+                    <path d="M96 52 C128 56 138 98 102 130 C64 126 58 84 96 52 Z" fill="url(#roseGrad1)"/>
+                    <path d="M96 68 C118 72 124 102 98 118 C72 114 70 84 96 68 Z" fill="#fcecef"/>
+                    <path d="M96 82 C108 86 110 102 96 108 C84 102 84 86 96 82 Z" fill="#f3dc98" opacity="0.8"/>
+                    <circle cx="96" cy="96" r="6" fill="#d4af37"/>
+                </svg>
+
+                <!-- The 3D Luxury Envelope -->
+                <div id="lux-envelope" class="envelope-body cursor-pointer relative z-10 flex items-center justify-center">
+                    <!-- Inner Letter Card peeking out -->
+                    <div class="env-letter-peek absolute inset-x-5 top-4 bottom-4 rounded-xl bg-white border border-[#d4af37]/60 shadow-inner flex flex-col items-center justify-center p-4">
+                        <span class="font-script text-3xl text-[#6e1423]">For My Favorite Person</span>
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-[#9e7b1c] mt-1">Open to begin</span>
+                    </div>
+
+                    <!-- Envelope Side & Bottom Folds -->
+                    <svg class="absolute inset-0 w-full h-full rounded-[17px] pointer-events-none z-10" viewBox="0 0 390 255" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="foldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#fffaf4"/>
+                                <stop offset="100%" stop-color="#f2e1e4"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M0 0 L195 135 L0 255 Z" fill="#ffffff" stroke="#d4af37" stroke-width="1.2"/>
+                        <path d="M390 0 L195 135 L390 255 Z" fill="#ffffff" stroke="#d4af37" stroke-width="1.2"/>
+                        <path d="M0 255 L195 122 L390 255 Z" fill="url(#foldGrad)" stroke="#d4af37" stroke-width="1.6"/>
+                    </svg>
+
+                    <!-- Top Flap -->
+                    <svg class="env-flap absolute inset-x-0 top-0 w-full h-[145px] pointer-events-none" viewBox="0 0 390 145" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="flapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#ffffff"/>
+                                <stop offset="100%" stop-color="#f6e6e9"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M0 0 L195 138 L390 0 Z" fill="url(#flapGrad)" stroke="#d4af37" stroke-width="2"/>
+                    </svg>
+
+                    <!-- 3D Burgundy Wax Seal -->
+                    <button type="button" id="open-envelope-btn" class="wax-seal relative z-30 w-20 h-20 rounded-full flex items-center justify-center focus:outline-none" aria-label="Open gift envelope">
+                        <div class="w-full h-full rounded-full bg-gradient-to-br from-[#8a1d30] via-[#6e1423] to-[#4a0b15] border-2 border-[#f3dc98] shadow-[0_10px_24px_rgba(110,20,35,0.45),inset_0_2px_6px_rgba(255,255,255,0.28)] flex items-center justify-center">
+                            <span class="font-script text-3xl text-[#f3dc98] drop-shadow">H</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <button type="button" id="etape1-cta" class="btn-gold mt-10 px-9 py-3.5 rounded-full font-semibold text-sm sm:text-base tracking-wide">
+                Open Your Birthday Gift ✦
+            </button>
+        </section>
+
+        <!-- =====================================================
+             ETAPE 2: BIRTHDAY WISH & 3D SHADED CAKE
+             ===================================================== -->
+        <section id="etape-2" class="etape text-center">
+            <p class="text-xs uppercase tracking-[0.22em] text-[#9e7b1c] font-semibold mb-1">Etape 2 • Make a Birthday Wish</p>
+            <h2 class="font-script text-5xl sm:text-7xl gold-shimmer leading-tight mb-2">Happy Birthday</h2>
+
+            <!-- Minimalist Blinking White Bunny with Gold Crown -->
+            <div class="animate-float-soft mb-2">
+                <svg class="w-24 h-24 sm:w-28 sm:h-28 drop-shadow-[0_10px_20px_rgba(110,20,35,0.12)]" viewBox="0 0 140 140">
+                    <!-- Ears -->
+                    <ellipse cx="52" cy="40" rx="10" ry="26" transform="rotate(-10 52 40)" fill="#ffffff" stroke="#d4af37" stroke-width="1.8"/>
+                    <ellipse cx="52" cy="42" rx="5" ry="17" transform="rotate(-10 52 42)" fill="#f4d2d9"/>
+                    <ellipse cx="88" cy="40" rx="10" ry="26" transform="rotate(10 88 40)" fill="#ffffff" stroke="#d4af37" stroke-width="1.8"/>
+                    <ellipse cx="88" cy="42" rx="5" ry="17" transform="rotate(10 88 42)" fill="#f4d2d9"/>
+                    <!-- Delicate Gold Crown -->
+                    <path d="M58 29 L62 14 L70 23 L78 14 L82 29 Z" fill="#f3dc98" stroke="#9e7b1c" stroke-width="1.4" stroke-linejoin="round"/>
+                    <!-- Head -->
+                    <circle cx="70" cy="76" r="28" fill="#ffffff" stroke="#d4af37" stroke-width="1.8"/>
+                    <!-- Soft Blush Cheeks -->
+                    <ellipse cx="52" cy="82" rx="6" ry="3.5" fill="#f4d2d9" opacity="0.85"/>
+                    <ellipse cx="88" cy="82" rx="6" ry="3.5" fill="#f4d2d9" opacity="0.85"/>
+                    <!-- Eyes -->
+                    <g class="bunny-blink">
+                        <circle cx="59" cy="73" r="3.4" fill="#4a1c24"/>
+                        <circle cx="60" cy="72" r="1.2" fill="#ffffff"/>
+                        <circle cx="81" cy="73" r="3.4" fill="#4a1c24"/>
+                        <circle cx="82" cy="72" r="1.2" fill="#ffffff"/>
+                    </g>
+                    <!-- Tiny Smile -->
+                    <path d="M67 80 L73 80 L70 83 Z" fill="#e8b4bc"/>
+                    <path d="M65 86 Q70 90 75 86" fill="none" stroke="#4a1c24" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <!-- 3D Cream & Strawberry Birthday Cake Card -->
+            <div class="glass-lux rounded-[2rem] p-7 sm:p-9 max-w-md w-full flex flex-col items-center">
+                <p id="cake-hint" class="text-xs sm:text-sm font-medium text-[#6e1423] mb-6">
+                    Tap each candle to blow it out & make a wish ✦
+                </p>
+
+                <div class="relative flex flex-col items-center select-none pt-4 pb-2">
+                    <!-- 3 Clickable Candles -->
+                    <div class="flex items-end justify-center gap-8 -mb-1 z-20">
+                        <button type="button" class="candle-btn relative flex flex-col items-center hover:scale-110 transition focus:outline-none" aria-label="Blow candle 1">
+                            <div class="candle-flame"></div>
+                            <div class="w-[2px] h-2 bg-[#4a1c24]"></div>
+                            <div class="w-3.5 h-11 rounded-t-md bg-gradient-to-r from-[#fffaf4] via-[#f3dc98] to-[#c59b27] border border-[#9e7b1c]/50 shadow-sm"></div>
+                        </button>
+                        <button type="button" class="candle-btn relative flex flex-col items-center -mt-3 hover:scale-110 transition focus:outline-none" aria-label="Blow candle 2">
+                            <div class="candle-flame" style="animation-delay:0.2s"></div>
+                            <div class="w-[2px] h-2 bg-[#4a1c24]"></div>
+                            <div class="w-4 h-14 rounded-t-md bg-gradient-to-r from-[#ffffff] via-[#f4d2d9] to-[#d4af37] border border-[#d4af37]/70 shadow-sm"></div>
+                        </button>
+                        <button type="button" class="candle-btn relative flex flex-col items-center hover:scale-110 transition focus:outline-none" aria-label="Blow candle 3">
+                            <div class="candle-flame" style="animation-delay:0.35s"></div>
+                            <div class="w-[2px] h-2 bg-[#4a1c24]"></div>
+                            <div class="w-3.5 h-11 rounded-t-md bg-gradient-to-r from-[#fffaf4] via-[#f3dc98] to-[#c59b27] border border-[#9e7b1c]/50 shadow-sm"></div>
+                        </button>
+                    </div>
+
+                    <!-- 3D Top Strawberries & Cream Tier -->
+                    <div class="w-44 h-16 rounded-t-[20px] bg-gradient-to-r from-[#f7ecea] via-[#ffffff] to-[#f4e4e2] border border-[#d4af37]/70 relative z-10 shadow-md overflow-hidden">
+                        <!-- Gold Drip -->
+                        <div class="flex justify-around">
+                            <div class="w-6 h-5 rounded-b-full bg-gradient-to-b from-[#f3dc98] to-[#d4af37]"></div>
+                            <div class="w-5 h-7 rounded-b-full bg-gradient-to-b from-[#f3dc98] to-[#d4af37]"></div>
+                            <div class="w-7 h-4 rounded-b-full bg-gradient-to-b from-[#f3dc98] to-[#d4af37]"></div>
+                            <div class="w-5 h-6 rounded-b-full bg-gradient-to-b from-[#f3dc98] to-[#d4af37]"></div>
+                            <div class="w-6 h-5 rounded-b-full bg-gradient-to-b from-[#f3dc98] to-[#d4af37]"></div>
+                        </div>
+                        <!-- Realistic Strawberry Halves Accent -->
+                        <div class="flex justify-center gap-3 mt-1">
+                            <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#e64a64] to-[#6e1423] shadow-inner"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#f3dc98] to-[#d4af37]"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#e64a64] to-[#6e1423] shadow-inner"></span>
+                        </div>
+                    </div>
+
+                    <!-- 3D Bottom Blush Velvet Tier -->
+                    <div class="w-60 h-22 py-5 rounded-t-xl rounded-b-lg bg-gradient-to-r from-[#e8b4bc] via-[#f9e6ea] to-[#e4aeb7] border border-[#d4af37] relative shadow-lg flex items-center justify-center">
+                        <span class="font-script text-3xl text-[#6e1423] drop-shadow-sm">My Sweetest Girl</span>
+                        <div class="absolute inset-x-0 bottom-2.5 h-[5px] bg-gradient-to-r from-[#9e7b1c] via-[#f3dc98] to-[#9e7b1c]"></div>
+                    </div>
+
+                    <!-- Porcelain & Gold Cake Stand -->
+                    <div class="w-72 h-4 rounded-full bg-gradient-to-r from-[#b88e22] via-[#ffffff] to-[#b88e22] border border-[#d4af37] shadow-[0_12px_22px_rgba(110,20,35,0.16)]"></div>
+                </div>
+
+                <div class="flex items-center gap-3 mt-6">
+                    <button type="button" id="relight-btn" class="hidden px-4 py-2 rounded-full text-xs font-semibold border border-[#d4af37] text-[#6e1423] bg-white/80 hover:bg-white transition">
+                        Relight
+                    </button>
+                    <button type="button" id="to-etape-3" class="btn-gold px-7 py-2.5 rounded-full font-semibold text-sm opacity-60 transition">
+                        Next Step →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             ETAPE 3: 3D FLIP LOVE NOTES
+             ===================================================== -->
+        <section id="etape-3" class="etape text-center">
+            <p class="text-xs uppercase tracking-[0.22em] text-[#9e7b1c] font-semibold mb-1">Etape 3 • Sealed with Ribbon</p>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold gold-shimmer mb-2">Reasons I Adore You</h2>
+            <p class="text-xs sm:text-sm text-[#6e1423]/75 mb-10">Tap each glass card to flip it open in 3D</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 w-full max-w-4xl">
+                <!-- Card 1 -->
+                <div class="flip-card relative" onclick="this.classList.toggle('flipped')">
+                    <svg class="w-12 h-8 absolute -top-4 left-1/2 -translate-x-1/2 z-20 drop-shadow" viewBox="0 0 80 48">
+                        <path d="M40 24 C20 4, 4 14, 10 28 C14 38, 30 34, 40 24 Z" fill="#f3dc98" stroke="#9e7b1c" stroke-width="1.5"/>
+                        <path d="M40 24 C60 4, 76 14, 70 28 C66 38, 50 34, 40 24 Z" fill="#d4af37" stroke="#9e7b1c" stroke-width="1.5"/>
+                        <circle cx="40" cy="24" r="6" fill="#6e1423" stroke="#f3dc98" stroke-width="1.2"/>
+                    </svg>
+                    <div class="flip-card-inner">
+                        <div class="flip-face flip-front">
+                            <span class="font-script text-4xl text-[#d4af37] mb-1">01</span>
+                            <h3 class="font-display text-xl font-bold text-[#4a1c24]">Your Smile</h3>
+                            <p class="text-[11px] uppercase tracking-[0.2em] text-[#9e7b1c] mt-3">Tap to reveal</p>
+                        </div>
+                        <div class="flip-face flip-back">
+                            <h4 class="font-serif-lux italic text-2xl font-semibold text-[#6e1423] mb-2">Pure Magic</h4>
+                            <p class="text-xs sm:text-sm leading-relaxed text-[#4a1c24]">
+                                Your smile softens the hardest days instantly. It is genuinely the most beautiful light in my entire world.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flip-card relative" onclick="this.classList.toggle('flipped')">
+                    <svg class="w-12 h-8 absolute -top-4 left-1/2 -translate-x-1/2 z-20 drop-shadow" viewBox="0 0 80 48">
+                        <path d="M40 24 C20 4, 4 14, 10 28 C14 38, 30 34, 40 24 Z" fill="#f3dc98" stroke="#9e7b1c" stroke-width="1.5"/>
+                        <path d="M40 24 C60 4, 76 14, 70 28 C66 38, 50 34, 40 24 Z" fill="#d4af37" stroke="#9e7b1c" stroke-width="1.5"/>
+                        <circle cx="40" cy="24" r="6" fill="#6e1423" stroke="#f3dc98" stroke-width="1.2"/>
+                    </svg>
+                    <div class="flip-card-inner">
+                        <div class="flip-face flip-front">
+                            <span class="font-script text-4xl text-[#d4af37] mb-1">02</span>
+                            <h3 class="font-display text-xl font-bold text-[#4a1c24]">Your Heart</h3>
+                            <p class="text-[11px] uppercase tracking-[0.2em] text-[#9e7b1c] mt-3">Tap to reveal</p>
+                        </div>
+                        <div class="flip-face flip-back">
+                            <h4 class="font-serif-lux italic text-2xl font-semibold text-[#6e1423] mb-2">So Gentle & Pure</h4>
+                            <p class="text-xs sm:text-sm leading-relaxed text-[#4a1c24]">
+                                The kindness and warmth you carry inside make me fall in love with you all over again, every single day.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flip-card relative" onclick="this.classList.toggle('flipped')">
+                    <svg class="w-12 h-8 absolute -top-4 left-1/2 -translate-x-1/2 z-20 drop-shadow" viewBox="0 0 80 48">
+                        <path d="M40 24 C20 4, 4 14, 10 28 C14 38, 30 34, 40 24 Z" fill="#f3dc98" stroke="#9e7b1c" stroke-width="1.5"/>
+                        <path d="M40 24 C60 4, 76 14, 70 28 C66 38, 50 34, 40 24 Z" fill="#d4af37" stroke="#9e7b1c" stroke-width="1.5"/>
+                        <circle cx="40" cy="24" r="6" fill="#6e1423" stroke="#f3dc98" stroke-width="1.2"/>
+                    </svg>
+                    <div class="flip-card-inner">
+                        <div class="flip-face flip-front">
+                            <span class="font-script text-4xl text-[#d4af37] mb-1">03</span>
+                            <h3 class="font-display text-xl font-bold text-[#4a1c24]">Forever Us</h3>
+                            <p class="text-[11px] uppercase tracking-[0.2em] text-[#9e7b1c] mt-3">Tap to reveal</p>
+                        </div>
+                        <div class="flip-face flip-back">
+                            <h4 class="font-serif-lux italic text-2xl font-semibold text-[#6e1423] mb-2">My Safe Place</h4>
+                            <p class="text-xs sm:text-sm leading-relaxed text-[#4a1c24]">
+                                In every lifetime and every universe, I would always look for you and choose you first. Happy Birthday, my love.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" id="to-etape-4" class="btn-gold mt-10 px-8 py-3 rounded-full font-semibold text-sm sm:text-base">
+                Continue to the Mini-Game →
+            </button>
+        </section>
+
+        <!-- =====================================================
+             ETAPE 4: CATCH THE FALLING BLOSSOMS & HEARTS GAME
+             ===================================================== -->
+        <section id="etape-4" class="etape text-center">
+            <p class="text-xs uppercase tracking-[0.22em] text-[#9e7b1c] font-semibold mb-1">Etape 4 • Cute Challenge</p>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold gold-shimmer mb-2">Catch the Blossoms</h2>
+            <p class="text-xs sm:text-sm text-[#6e1423]/80 mb-6 max-w-md">
+                Catch <strong class="text-[#9e7b1c]">10</strong> glowing golden hearts, rose petals & butterflies to unlock your Secret Love Letter.
+            </p>
+
+            <div class="glass-lux rounded-[2rem] p-4 sm:p-6 w-full max-w-2xl">
+                <!-- Sleek Gold Progress Bar -->
+                <div class="flex items-center justify-between text-xs font-semibold text-[#6e1423] mb-2 px-1">
+                    <span>Collected: <span id="game-score" class="text-[#9e7b1c] font-bold">0</span> / 10</span>
+                    <span id="game-hint" class="text-[#9e7b1c]">Dodge soft clouds</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-[#f4d2d9]/60 border border-[#d4af37]/60 overflow-hidden mb-4 p-[2px]">
+                    <div id="game-bar" class="h-full rounded-full bg-gradient-to-r from-[#d4af37] via-[#f3dc98] to-[#6e1423] transition-all duration-300" style="width: 0%;"></div>
+                </div>
+
+                <!-- Rounded Glass Game Arena -->
+                <div class="relative w-full h-72 sm:h-80 rounded-2xl border border-[#d4af37]/70 bg-gradient-to-b from-white/90 via-[#fffaf4]/85 to-[#f4d2d9]/75 overflow-hidden shadow-inner">
+                    <canvas id="game-canvas"></canvas>
+
+                    <div id="game-overlay" class="absolute inset-0 bg-[#fffaf4]/85 backdrop-blur-sm flex flex-col items-center justify-center p-5 text-center transition-opacity duration-300">
+                        <p class="font-script text-3xl text-[#6e1423] mb-1">Ready, My Love?</p>
+                        <p class="text-xs text-[#6e1423]/80 mb-5 max-w-xs">Slide the velvet-gold basket with your finger, mouse, or arrow keys.</p>
+                        <button type="button" id="start-game-btn" class="btn-gold px-8 py-2.5 rounded-full font-semibold text-sm">
+                            Start Playing ✦
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex items-center justify-between px-1">
+                    <button type="button" id="skip-to-letter" class="text-xs text-[#6e1423]/65 hover:text-[#6e1423] underline decoration-[#d4af37] transition">
+                        Skip to Letter →
+                    </button>
+                    <button type="button" id="to-etape-5" class="hidden btn-gold px-6 py-2 rounded-full font-semibold text-xs sm:text-sm">
+                        Open Secret Letter 💌
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             ETAPE 5: SECRET LOVE LETTER & BOUQUET FINALE
+             ===================================================== -->
+        <section id="etape-5" class="etape text-center">
+            <p class="text-xs uppercase tracking-[0.22em] text-[#9e7b1c] font-semibold mb-1">Etape 5 • Finale</p>
+
+            <div class="relative w-full max-w-xl glass-lux rounded-[2.2rem] p-8 sm:p-11 border-2 border-[#d4af37]/80 shadow-[0_32px_70px_rgba(110,20,35,0.14)]">
+                <!-- Decorative Gold Corners -->
+                <span class="absolute top-4 left-5 text-[#d4af37] text-lg">✦</span>
+                <span class="absolute top-4 right-5 text-[#d4af37] text-lg">✦</span>
+                <span class="absolute bottom-4 left-5 text-[#d4af37] text-lg">✦</span>
+                <span class="absolute bottom-4 right-5 text-[#d4af37] text-lg">✦</span>
+
+                <p class="font-script text-4xl sm:text-5xl text-[#6e1423] mb-1">My Dearest Love,</p>
+                <div class="w-20 h-[1.5px] bg-gradient-to-r from-transparent via-[#d4af37] to-transparent mx-auto my-4"></div>
+
+                <p class="font-serif-lux italic text-lg sm:text-xl leading-relaxed text-[#4a1c24] mb-4">
+                    “Happy Birthday to the most breathtaking, gentle, and unforgettable girl in the world. Every single moment beside you feels like golden sunlight through rose petals.”
+                </p>
+                <p class="font-serif-lux italic text-lg sm:text-xl leading-relaxed text-[#4a1c24] mb-6">
+                    “Thank you for your laughter, your kindness, and the way you make my life feel complete. May this new year bring you endless joy, peace, and every dream your heart holds.”
+                </p>
+
+                <p class="font-script text-3xl sm:text-4xl gold-shimmer mb-8">Forever Yours, Always</p>
+
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button type="button" id="shower-roses-btn" class="btn-gold px-7 py-3 rounded-full font-semibold text-sm sm:text-base">
+                        Shower of Roses ✦
+                    </button>
+                    <button type="button" id="replay-btn" class="px-6 py-3 rounded-full border border-[#d4af37] bg-white/80 text-[#6e1423] font-semibold text-sm hover:bg-white transition">
+                        Replay from Step 1
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /* =========================================================
+           1. REALISTIC 3D SHADED FLOWER & TUMBLING PETAL ENGINE
+              - Pitch, Yaw, Roll 3D rotation
+              - Layered Bezier petal silhouette
+              - Dynamic specular gold light reflection based on 3D tilt
+              - Depth-of-field blur (far petals smaller & softly blurred)
+           ========================================================= */
+        const fCanvas = document.getElementById('flower-canvas');
+        const fCtx = fCanvas.getContext('2d');
+        let fw = 0, fh = 0;
+        const petals = [];
+        const goldDust = [];
+
+        function resizeFlowerCanvas() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            fw = window.innerWidth;
+            fh = window.innerHeight;
+            fCanvas.width = fw * dpr;
+            fCanvas.height = fh * dpr;
+            fCanvas.style.width = fw + 'px';
+            fCanvas.style.height = fh + 'px';
+            fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        window.addEventListener('resize', resizeFlowerCanvas);
+        resizeFlowerCanvas();
+
+        const petalPalettes = [
+            { light: '#fff6f8', mid: '#f4d2d9', dark: '#d898a5' }, // Soft Blush
+            { light: '#ffffff', mid: '#fae6ea', dark: '#e6b4be' }, // Pearl Rose
+            { light: '#fdf0f3', mid: '#e8b4bc', dark: '#b86e7d' }, // Dusty Rose
+            { light: '#fff8dc', mid: '#f3dc98', dark: '#c9a130' }  // Champagne Gold Leaf
+        ];
+
+        function createPetal(opts = {}) {
+            const depth = opts.depth !== undefined ? opts.depth : Math.random(); // 0 = far, 1 = close
+            const pal = petalPalettes[Math.floor(Math.random() * petalPalettes.length)];
+            return {
+                x: opts.x !== undefined ? opts.x : Math.random() * fw,
+                y: opts.y !== undefined ? opts.y : Math.random() * fh - 40,
+                depth,
+                size: 8 + depth * 15,
+                vx: opts.vx !== undefined ? opts.vx : (Math.random() - 0.5) * 0.7,
+                vy: opts.vy !== undefined ? opts.vy : 0.45 + depth * 0.95 + Math.random() * 0.35,
+                // 3D rotation angles (radians)
+                rx: Math.random() * Math.PI * 2,
+                ry: Math.random() * Math.PI * 2,
+                rz: Math.random() * Math.PI * 2,
+                vrx: (Math.random() - 0.5) * 0.035,
+                vry: (Math.random() - 0.5) * 0.04,
+                vrz: (Math.random() - 0.5) * 0.02,
+                swayPhase: Math.random() * Math.PI * 2,
+                swayAmp: 0.35 + depth * 0.65,
+                alpha: opts.burst ? 1 : (0.45 + depth * 0.5),
+                pal,
+                life: opts.burst ? 260 + Math.random() * 140 : Infinity
+            };
+        }
+
+        // Seed initial ambient petals & golden dust
+        const initialCount = window.innerWidth < 640 ? 28 : 44;
+        for (let i = 0; i < initialCount; i++) petals.push(createPetal());
+        for (let i = 0; i < 36; i++) {
+            goldDust.push({
+                x: Math.random() * fw,
+                y: Math.random() * fh,
+                r: Math.random() * 2 + 0.8,
+                vy: -(Math.random() * 0.25 + 0.08),
+                phase: Math.random() * Math.PI * 2
+            });
+        }
+
+        function spawnRoseBurst(count = 45, originX = fw / 2, originY = fh * 0.55) {
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 1.8 + Math.random() * 4.8;
+                petals.push(createPetal({
+                    x: originX,
+                    y: originY,
+                    depth: 0.5 + Math.random() * 0.5,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 2.2,
+                    burst: true
+                }));
+            }
+        }
+
+        function draw3DPetal(p) {
+            const scaleX = Math.cos(p.ry);
+            const scaleY = Math.cos(p.rx);
+            const facingLight = Math.abs(Math.sin(p.rx + p.ry)); // simulates light catching tilted surface
+
+            fCtx.save();
+            fCtx.translate(p.x, p.y);
+            fCtx.rotate(p.rz);
+            fCtx.scale(Math.max(0.18, Math.abs(scaleX)) * (scaleX < 0 ? -1 : 1), Math.max(0.22, Math.abs(scaleY)));
+            fCtx.globalAlpha = Math.max(0, Math.min(1, p.alpha));
+
+            // Depth-of-field subtle soft shadow for close petals
+            if (p.depth > 0.6) {
+                fCtx.shadowColor = 'rgba(110, 20, 35, 0.16)';
+                fCtx.shadowBlur = 10 * p.depth;
+                fCtx.shadowOffsetY = 4;
+            }
+
+            // 3D Shaded Gradient across petal
+            const grad = fCtx.createRadialGradient(-p.size * 0.2, -p.size * 0.25, p.size * 0.1, 0, 0, p.size * 1.15);
+            grad.addColorStop(0, facingLight > 0.65 ? '#ffffff' : p.pal.light);
+            grad.addColorStop(0.55, p.pal.mid);
+            grad.addColorStop(1, p.pal.dark);
+
+            // Realistic organic rose petal Bezier silhouette
+            const s = p.size;
+            fCtx.beginPath();
+            fCtx.moveTo(0, s * 0.85);
+            fCtx.bezierCurveTo(-s * 1.05, s * 0.45, -s * 0.95, -s * 0.85, -s * 0.1, -s * 0.95);
+            fCtx.bezierCurveTo(s * 0.05, -s * 0.78, s * 0.15, -s * 0.78, s * 0.25, -s * 0.92);
+            fCtx.bezierCurveTo(s * 1.02, -s * 0.72, s * 1.08, s * 0.48, 0, s * 0.85);
+            fCtx.closePath();
+
+            fCtx.fillStyle = grad;
+            fCtx.fill();
+
+            // Delicate specular rim highlight
+            fCtx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+            fCtx.lineWidth = 0.8;
+            fCtx.stroke();
+
+            fCtx.restore();
+        }
+
+        function animateFlowers() {
+            fCtx.clearRect(0, 0, fw, fh);
+            const t = Date.now() * 0.0018;
+
+            // Render warm golden ambient dust
+            goldDust.forEach(d => {
+                d.y += d.vy;
+                if (d.y < -10) { d.y = fh + 10; d.x = Math.random() * fw; }
+                const twinkle = 0.35 + 0.55 * Math.sin(t * 2.2 + d.phase);
+                fCtx.save();
+                fCtx.globalAlpha = twinkle;
+                fCtx.fillStyle = '#d4af37';
+                fCtx.beginPath();
+                fCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                fCtx.fill();
+                fCtx.restore();
+            });
+
+            // Update & render 3D tumbling petals
+            for (let i = petals.length - 1; i >= 0; i--) {
+                const p = petals[i];
+                if (p.life !== Infinity) {
+                    p.life--;
+                    p.vy += 0.035; // gentle gravity on burst petals
+                    p.vx *= 0.985;
+                    if (p.life < 60) p.alpha = p.life / 60;
+                    if (p.life <= 0) { petals.splice(i, 1); continue; }
+                }
+
+                p.x += p.vx + Math.sin(t + p.swayPhase) * p.swayAmp;
+                p.y += p.vy;
+                p.rx += p.vrx;
+                p.ry += p.vry;
+                p.rz += p.vrz;
+
+                if (p.life === Infinity && p.y > fh + 45) {
+                    p.y = -35;
+                    p.x = Math.random() * fw;
+                }
+                if (p.x > fw + 50) p.x = -40;
+                if (p.x < -50) p.x = fw + 40;
+
+                draw3DPetal(p);
+            }
+
+            requestAnimationFrame(animateFlowers);
+        }
+
+        /* Subtle cursor sparkle trail */
+        let lastTrail = 0;
+        function addCursorSpark(x, y) {
+            const now = Date.now();
+            if (now - lastTrail < 70) return;
+            lastTrail = now;
+            const el = document.createElement('span');
+            el.className = 'cursor-petal text-[#d4af37] text-xs';
+            el.textContent = Math.random() > 0.45 ? '✦' : '•';
+            el.style.left = x + 'px';
+            el.style.top = y + 'px';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 920);
+        }
+        window.addEventListener('mousemove', e => addCursorSpark(e.clientX, e.clientY));
+
+        /* =========================================================
+           2. STEP-BY-STEP NAVIGATION CONTROLLER (Etape 1 -> 5)
+           ========================================================= */
+        let currentStep = 1;
+        const stepDots = document.querySelectorAll('.step-dot');
+        const stepperLine = document.getElementById('stepper-line');
+
+        function goToStep(step) {
+            if (step === currentStep) return;
+            const prevEl = document.getElementById(`etape-${currentStep}`);
+            const nextEl = document.getElementById(`etape-${step}`);
+
+            prevEl.classList.remove('visible');
+            setTimeout(() => {
+                prevEl.classList.remove('active');
+                nextEl.classList.add('active');
+                requestAnimationFrame(() => {
+                    nextEl.classList.add('visible');
+                });
+                if (step === 4) resizeGame();
+            }, 340);
+
+            currentStep = step;
+            stepperLine.style.width = `${((step - 1) / 4) * 100}%`;
+            stepDots.forEach(dot => {
+                const s = Number(dot.dataset.step);
+                dot.classList.remove('active', 'done');
+                if (s === step) dot.classList.add('active');
+                else if (s < step) dot.classList.add('done');
+            });
+        }
+
+        stepDots.forEach(dot => {
+            dot.addEventListener('click', () => goToStep(Number(dot.dataset.step)));
+        });
+
+        /* Confetti Helper */
+        function luxuryConfetti(count = 95) {
+            if (typeof confetti !== 'function') return;
+            confetti({
+                particleCount: count,
+                spread: 85,
+                origin: { y: 0.6 },
+                colors: ['#d4af37', '#f3dc98', '#ffffff', '#f4d2d9', '#6e1423']
+            });
+        }
+
+        /* =========================================================
+           ETAPE 1: LUXURY 3D ENVELOPE REVEAL
+           ========================================================= */
+        const luxEnvelope = document.getElementById('lux-envelope');
+        let envOpened = false;
+        function openEnvelopeAndAdvance() {
+            if (envOpened) { goToStep(2); return; }
+            envOpened = true;
+            luxEnvelope.classList.add('envelope-open');
+            spawnRoseBurst(36, fw / 2, fh * 0.5);
+            luxuryConfetti(80);
+            setTimeout(() => goToStep(2), 950);
+        }
+        document.getElementById('open-envelope-btn').addEventListener('click', e => {
+            e.stopPropagation();
+            openEnvelopeAndAdvance();
+        });
+        luxEnvelope.addEventListener('click', openEnvelopeAndAdvance);
+        document.getElementById('etape1-cta').addEventListener('click', openEnvelopeAndAdvance);
+
+        /* =========================================================
+           ETAPE 2: 3D CAKE & VOLUMETRIC SMOKE CANDLES
+           ========================================================= */
+        const candleBtns = document.querySelectorAll('.candle-btn');
+        const cakeHint = document.getElementById('cake-hint');
+        const relightBtn = document.getElementById('relight-btn');
+        const toEtape3Btn = document.getElementById('to-etape-3');
+        let blownCount = 0;
+
+        candleBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const flame = btn.querySelector('.candle-flame');
+                if (flame.classList.contains('out')) return;
+                flame.classList.add('out');
+                blownCount++;
+
+                // Volumetric rising smoke puffs
+                for (let i = 0; i < 3; i++) {
+                    setTimeout(() => {
+                        const smoke = document.createElement('div');
+                        smoke.className = 'smoke-puff';
+                        btn.appendChild(smoke);
+                        setTimeout(() => smoke.remove(), 1400);
+                    }, i * 160);
+                }
+
+                if (blownCount === candleBtns.length) {
+                    cakeHint.textContent = 'Wish granted! May all your dreams bloom beautifully ✦';
+                    relightBtn.classList.remove('hidden');
+                    toEtape3Btn.classList.remove('opacity-60');
+                    luxuryConfetti(140);
+                    spawnRoseBurst(40, fw / 2, fh * 0.45);
+                }
+            });
+        });
+
+        relightBtn.addEventListener('click', () => {
+            blownCount = 0;
+            candleBtns.forEach(b => b.querySelector('.candle-flame').classList.remove('out'));
+            cakeHint.textContent = 'Tap each candle to blow it out & make a wish ✦';
+            relightBtn.classList.add('hidden');
+        });
+        toEtape3Btn.addEventListener('click', () => goToStep(3));
+
+        /* =========================================================
+           ETAPE 3 -> ETAPE 4
+           ========================================================= */
+        document.getElementById('to-etape-4').addEventListener('click', () => goToStep(4));
+
+        /* =========================================================
+           ETAPE 4: CATCH THE FALLING BLOSSOMS & HEARTS MINI-GAME
+           ========================================================= */
+        const gCanvas = document.getElementById('game-canvas');
+        const gCtx = gCanvas.getContext('2d');
+        const scoreEl = document.getElementById('game-score');
+        const gameBar = document.getElementById('game-bar');
+        const gameOverlay = document.getElementById('game-overlay');
+        const startGameBtn = document.getElementById('start-game-btn');
+        const toEtape5Btn = document.getElementById('to-etape-5');
+
+        let gw = 400, gh = 300, playing = false, score = 0, spawnTick = 0;
+        let drops = [], pops = [], keys = {};
+        let player = { x: 200 };
+
+        function resizeGame() {
+            const rect = gCanvas.parentElement.getBoundingClientRect();
+            if (!rect.width) return;
+            gw = gCanvas.width = rect.width;
+            gh = gCanvas.height = rect.height;
+            player.x = Math.min(Math.max(player.x, 38), gw - 38);
+        }
+        window.addEventListener('resize', resizeGame);
+
+        function updateScore() {
+            score = Math.max(0, Math.min(10, score));
+            scoreEl.textContent = score;
+            gameBar.style.width = `${score * 10}%`;
+        }
+
+        function startGame() {
+            resizeGame();
+            playing = true;
+            score = 0;
+            drops = [];
+            pops = [];
+            spawnTick = 0;
+            player.x = gw / 2;
+            updateScore();
+            gameOverlay.style.opacity = '0';
+            gameOverlay.style.pointerEvents = 'none';
+        }
+
+        function finishGame() {
+            playing = false;
+            luxuryConfetti(160);
+            spawnRoseBurst(45, fw / 2, fh * 0.5);
+            gameOverlay.style.opacity = '1';
+            gameOverlay.style.pointerEvents = 'auto';
+            gameOverlay.querySelector('p').textContent = 'Unlocked! ✦';
+            startGameBtn.textContent = 'Play Again';
+            toEtape5Btn.classList.remove('hidden');
+            setTimeout(() => goToStep(5), 900);
+        }
+
+        function moveBasket(clientX) {
+            const rect = gCanvas.getBoundingClientRect();
+            player.x = Math.min(Math.max(clientX - rect.left, 38), gw - 38);
+        }
+        gCanvas.addEventListener('mousemove', e => { if (playing) moveBasket(e.clientX); });
+        gCanvas.addEventListener('touchmove', e => {
+            if (!playing) return;
+            e.preventDefault();
+            moveBasket(e.touches[0].clientX);
+        }, { passive: false });
+        window.addEventListener('keydown', e => keys[e.key] = true);
+        window.addEventListener('keyup', e => keys[e.key] = false);
+
+        function drawMiniPetal(ctx, x, y, r, color1, color2) {
+            ctx.save();
+            ctx.translate(x, y);
+            const g = ctx.createRadialGradient(-r * 0.2, -r * 0.2, 1, 0, 0, r);
+            g.addColorStop(0, '#ffffff');
+            g.addColorStop(0.55, color1);
+            g.addColorStop(1, color2);
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.moveTo(0, r * 0.8);
+            ctx.bezierCurveTo(-r, r * 0.3, -r * 0.85, -r * 0.9, 0, -r * 0.7);
+            ctx.bezierCurveTo(r * 0.85, -r * 0.9, r, r * 0.3, 0, r * 0.8);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function spawnDrop() {
+            const r = Math.random();
+            let kind = 'petal';
+            if (r > 0.78) kind = 'cloud';
+            else if (r > 0.50) kind = 'heart';
+            drops.push({
+                kind,
+                x: Math.random() * (gw - 52) + 26,
+                y: -22,
+                vy: 2.1 + Math.random() * 1.1
+            });
+        }
+
+        function gameLoop() {
+            if (gw && gh) {
+                gCtx.clearRect(0, 0, gw, gh);
+                if (playing) {
+                    if (keys['ArrowLeft']) player.x -= 6.2;
+                    if (keys['ArrowRight']) player.x += 6.2;
+                    player.x = Math.min(Math.max(player.x, 38), gw - 38);
+
+                    spawnTick++;
+                    if (spawnTick > 38) { spawnDrop(); spawnTick = 0; }
+
+                    const py = gh - 34;
+                    for (let i = drops.length - 1; i >= 0; i--) {
+                        const d = drops[i];
+                        d.y += d.vy;
+                        if (d.kind === 'petal') {
+                            drawMiniPetal(gCtx, d.x, d.y, 13, '#f4d2d9', '#d28696');
+                        } else if (d.kind === 'heart') {
+                            gCtx.font = '22px serif';
+                            gCtx.textAlign = 'center';
+                            gCtx.textBaseline = 'middle';
+                            gCtx.fillStyle = '#d4af37';
+                            gCtx.fillText('♥', d.x, d.y);
+                        } else {
+                            gCtx.font = '22px serif';
+                            gCtx.textAlign = 'center';
+                            gCtx.textBaseline = 'middle';
+                            gCtx.globalAlpha = 0.75;
+                            gCtx.fillStyle = '#9aa0a6';
+                            gCtx.fillText('☁', d.x, d.y);
+                            gCtx.globalAlpha = 1;
+                        }
+
+                        if (d.y + 12 >= py - 14 && d.y - 12 <= py + 20 && Math.abs(d.x - player.x) <= 38) {
+                            if (d.kind === 'cloud') {
+                                score--;
+                                pops.push({ x: d.x, y: py - 20, txt: '-1', col: '#6e1423', life: 1 });
+                            } else {
+                                score++;
+                                pops.push({ x: d.x, y: py - 20, txt: '+1 ✦', col: '#9e7b1c', life: 1 });
+                            }
+                            updateScore();
+                            drops.splice(i, 1);
+                            if (score >= 10) { finishGame(); break; }
+                        } else if (d.y > gh + 28) {
+                            drops.splice(i, 1);
+                        }
+                    }
+
+                    // Sparkle pop texts
+                    for (let i = pops.length - 1; i >= 0; i--) {
+                        const p = pops[i];
+                        p.y -= 1.2;
+                        p.life -= 0.032;
+                        gCtx.globalAlpha = Math.max(0, p.life);
+                        gCtx.fillStyle = p.col;
+                        gCtx.font = 'bold 14px Plus Jakarta Sans, sans-serif';
+                        gCtx.textAlign = 'center';
+                        gCtx.fillText(p.txt, p.x, p.y);
+                        gCtx.globalAlpha = 1;
+                        if (p.life <= 0) pops.splice(i, 1);
+                    }
+
+                    // Velvet-Gold Catch Basket
+                    gCtx.save();
+                    gCtx.translate(player.x, py);
+                    const bg = gCtx.createLinearGradient(-32, 0, 32, 20);
+                    bg.addColorStop(0, '#c79c28');
+                    bg.addColorStop(0.5, '#f3dc98');
+                    bg.addColorStop(1, '#9e7b1c');
+                    gCtx.fillStyle = bg;
+                    gCtx.strokeStyle = '#ffffff';
+                    gCtx.lineWidth = 1.6;
+                    gCtx.beginPath();
+                    gCtx.roundRect(-34, -8, 68, 22, 11);
+                    gCtx.fill();
+                    gCtx.stroke();
+                    gCtx.restore();
+                }
+            }
+            requestAnimationFrame(gameLoop);
+        }
+
+        startGameBtn.addEventListener('click', startGame);
+        document.getElementById('skip-to-letter').addEventListener('click', () => goToStep(5));
+        toEtape5Btn.addEventListener('click', () => goToStep(5));
+
+        /* =========================================================
+           ETAPE 5: FINALE ACTIONS
+           ========================================================= */
+        document.getElementById('shower-roses-btn').addEventListener('click', () => {
+            spawnRoseBurst(65, fw / 2, fh * 0.55);
+            spawnRoseBurst(30, fw * 0.25, fh * 0.6);
+            spawnRoseBurst(30, fw * 0.75, fh * 0.6);
+            luxuryConfetti(110);
+        });
+
+        document.getElementById('replay-btn').addEventListener('click', () => {
+            envOpened = false;
+            luxEnvelope.classList.remove('envelope-open');
+            goToStep(1);
+        });
+
+        window.onload = function () {
+            resizeFlowerCanvas();
+            resizeGame();
+            animateFlowers();
+            gameLoop();
+        };
+    </script>
+</body>
+</html>
